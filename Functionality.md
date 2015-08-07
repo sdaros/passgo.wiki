@@ -10,7 +10,7 @@ I will outline a quick list of required functionality here. All classes and impo
 
 # Classes
 
-![Class Diagram](https://cip.li/res/passgo_classes.png)
+
 
 ## Envelope
 
