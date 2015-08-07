@@ -10,6 +10,8 @@ I will outline a quick list of required functionality here. All classes and impo
 
 # Classes
 
+![Class Diagram](https://cip.li/res/passgo_classes.png)
+
 ## Envelope
 
 An Envelope contains a _sealed_ (encrypted-then-authenticated) Secret and associated Stamp(s).
@@ -22,4 +24,3 @@ A Secret will usually be a password that we will want to store as a _sealed_ Env
 
 A Stamp is what we called a hashed (with scrypt) tag that is associated with an Envelope and is used to label the Secret in the Envelope. 
 
-![Class Diagram](https://cip.li/res/passgo_classes.png)
