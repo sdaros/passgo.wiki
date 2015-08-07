@@ -22,5 +22,19 @@ A Secret will usually be a password that we will want to store as a _sealed_ Env
 
 ## Stamp
 
-A Stamp is what we called a hashed (with scrypt) tag that is associated with an Envelope and is used to label the Secret in the Envelope. 
+A Stamp is what we call a hashed (with scrypt) tag that a User associates with an Envelope. This allows the User to later send a query to Server for a specific Stamp.
 
+## PostalBox
+
+A PostalBox is essentially an adapter that will abstract the storage of envelope, stamp associations (since this is an n:m relationship). We will probably just store this in a Map for the first implementation and later in a sqlite database.
+
+## Sealer
+
+A Sealer is an interface which implements a method for encrypting-then-authenticating a user provided Secret. We will start by implementing this Interface with the Seal() and Open() functions from the `golang/x/crypto/nacl/secretbox` library.
+
+## Stamper
+
+A Stamper is an interface which implements a method for hashing a user given tag into a so called "stamp" which can be safely stored and queried on the Server. We will start by implementing this interface with the Key() function from the `golang/x/crypto/scrypt` library. The Implementation will probably look as follows:
+```
+stamp := scrypt.Key([]byte("facebook"), sha3("facebook" + secretKey), 16384, 8, 1, 256)
+```
