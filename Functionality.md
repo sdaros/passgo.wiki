@@ -22,4 +22,4 @@ A Secret will usually be a password that we will want to store as a _sealed_ Env
 
 A Stamp is what we called a hashed (with scrypt) tag that is associated with an Envelope and is used to label the Secret in the Envelope. 
 
-[Class Diagram](https://cip.li/res/passgo_classes.png)
+![Class Diagram](https://cip.li/res/passgo_classes.png)
