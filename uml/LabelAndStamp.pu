@@ -1,0 +1,8 @@
+@startuml
+
+Label -> Scrypt : stamper.stamp(stamper.Scrypt, label)
+Scrypt -> Scrypt: stamp(label)
+Scrypt --> Bulla : new Bulla(stampedLabel, salt)
+Bulla --> Label
+
+@enduml

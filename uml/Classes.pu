@@ -1,0 +1,58 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Label {
+  +string Name
+}
+
+class Bulla {
+  +byte[] Content
+  +byte[] Salt
+}
+
+class Secret {
+  +string Password
+  +string Username
+  +string Url
+  +string Note
+}
+
+class Envelope {
+  +map[string][interface{}] Metadata
+  +Bulla Bulla
+  +byte[] Content
+}
+package stamper <<Folder>> {
+  interface stamper {
+    stamp([]Object emptyInterfaces) : Bulla, error
+  }
+  class Scrypt {
+    -byte[] KeySize
+  }
+  Scrypt .up.> stamper
+}
+package sealer <<Folder>> {
+  interface sealer {
+    seal([]Object emptyInterfaces) : Envelope, error
+  }
+  class NaclSecretbox {
+    -byte[] KeySize
+  }
+  NaclSecretbox .up.> sealer
+}
+
+package courier <<Folder>> {
+  class Courier {
+
+  }
+}
+
+class Shipment
+
+Bulla -- stamper
+Label -- stamper
+
+Secret -- sealer
+Envelope -- sealer
+
+@enduml
