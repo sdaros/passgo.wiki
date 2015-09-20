@@ -18,7 +18,7 @@ class Secret {
 }
 
 class Envelope {
-  +map[string][interface{}] Metadata
+  +map[string][Object[]] Metadata
   +Bulla Bulla
   +byte[] Content
 }
@@ -45,9 +45,9 @@ package courier <<Folder>> {
   class Courier {
 
   }
+  class Shipment
 }
 
-class Shipment
 
 Bulla -- stamper
 Label -- stamper
