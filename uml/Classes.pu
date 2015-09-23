@@ -48,7 +48,6 @@ namespace sealer {
   }
   class Envelope {
     +map[string][Object[]] Metadata
-    +stamper.Bulla Bulla
     +byte[] Content
     +String() : string
   }
