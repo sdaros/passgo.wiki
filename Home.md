@@ -14,7 +14,7 @@ Essentially is used as an interface to abstract the IO.
 
 ### Stamper
 
-This package implements a stamper interface which is responsible for ``stamping" labels.
+This package implements a stamper interface which is responsible for "stamping" labels.
 
 ![Label and Stamper](https://cip.li/passgo/uml/LabelAndStamp.svg)
 

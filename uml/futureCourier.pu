@@ -8,8 +8,7 @@ generated a secret
 end note
 User -> Courier : "encrypt my secret"
 Courier --> Secret : new(Secret)
-Secret -> NaclSecretbox : sealer.seal(sealer.Naclsecretbox, secret)
-NaclSecretbox -> NaclSecretbox: seal(secret)
+Secret -> NaclSecretbox : sealer.NaclSecretboxSealer.Seal(secret)
 NaclSecretbox  --> Secret : envelope
 Secret --> Courier
 Courier -> User : "your secret was encrypted"

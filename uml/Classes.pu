@@ -1,44 +1,61 @@
 @startuml
 skinparam classAttributeIconSize 0
 
-class Label {
-  +string Name
+
+namespace main {
+  class Label {
+    +string Name
+  }
+
+  class Secret {
+    +string Password
+    +string Username
+    +string Url
+    +string Note
+  }
 }
 
-class Bulla {
-  +byte[] Content
-  +byte[] Salt
-}
-
-class Secret {
-  +string Password
-  +string Username
-  +string Url
-  +string Note
-}
-
-class Envelope {
-  +map[string][Object[]] Metadata
-  +Bulla Bulla
-  +byte[] Content
-}
-package stamper <<Folder>> {
-  interface stamper {
-    stamp([]Object emptyInterfaces) : Bulla, error
+namespace stamper {
+  class stamper {
+    +ScryptStamper Scrypt
+  }
+  interface postage {
+    +String() : string
   }
   class Scrypt {
-    -byte[] KeySize
+    +Stamp(postage post) : Bulla, error
   }
-  Scrypt .up.> stamper
+  class Bulla {
+    +byte[] Content
+    +byte[] Salt
+    +String() : string
+  }
+  main.Label ..> postage
+  postage -- stamper.stamper
+  Bulla -- stamper.stamper
+  Scrypt -up- stamper.stamper
 }
-package sealer <<Folder>> {
-  interface sealer {
-    seal([]Object emptyInterfaces) : Envelope, error
+
+namespace sealer {
+  class sealer {
+    +NaclSecretboxSealer NaclSecretbox
+  }
+  interface postage {
+    +String() : string
   }
   class NaclSecretbox {
-    -byte[] KeySize
+    +Seal(postage post) : sealer.Envelope, error
   }
-  NaclSecretbox .up.> sealer
+  class Envelope {
+    +map[string][Object[]] Metadata
+    +stamper.Bulla Bulla
+    +byte[] Content
+    +String() : string
+  }
+  main.Secret ..> sealer.postage
+  sealer.Envelope -- sealer.sealer
+  sealer.postage -- sealer.sealer
+  NaclSecretbox -up- sealer.sealer
 }
 
 package courier <<Folder>> {
@@ -47,12 +64,5 @@ package courier <<Folder>> {
   }
   class Shipment
 }
-
-
-Bulla -- stamper
-Label -- stamper
-
-Secret -- sealer
-Envelope -- sealer
 
 @enduml
