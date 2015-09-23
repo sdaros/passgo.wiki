@@ -22,7 +22,7 @@ This package implements a stamper interface which is responsible for "stamping" 
 
 This package implements a sealer interface which *seals* (encrypts then authenticates) secrets. Sealed secrets are called *envelopes*.
 
-![Secret and Sealer](https://cip.li/passgo/uml/SeretAndSeal.svg)
+![Secret and Sealer](https://cip.li/passgo/uml/SecretAndSeal.svg)
 
 ### Shipment
 
