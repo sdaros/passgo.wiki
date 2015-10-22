@@ -2,7 +2,7 @@
 skinparam classAttributeIconSize 0
 
 
-namespace main {
+namespace mailbag {
   class Label {
     +string Name
   }
@@ -30,10 +30,11 @@ namespace stamper {
     +byte[] Salt
     +String() : string
   }
-  main.Label ..> postage
+  mailbag.Label ..> postage
   postage -- stamper.stamper
   Bulla -- stamper.stamper
   Scrypt -up- stamper.stamper
+
 }
 
 namespace sealer {
@@ -51,17 +52,37 @@ namespace sealer {
     +byte[] Content
     +String() : string
   }
-  main.Secret ..> sealer.postage
+  mailbag.Secret ..> sealer.postage
   sealer.Envelope -- sealer.sealer
   sealer.postage -- sealer.sealer
   NaclSecretbox -up- sealer.sealer
 }
 
-package courier <<Folder>> {
+namespace courier {
   class Courier {
 
   }
-  class Shipment
+  class Shipment {
+
+  }
 }
+
+namespace entropy{
+  class Entropy {
+  }
+  interface Reader {
+    +Read(byte[] p) : (int n, error err)
+  }
+}
+entropy.Entropy .up.> entropy.Reader
+stamper.stamper -- entropy.Entropy
+sealer.sealer -- entropy.Entropy
+
+namespace cmd {
+  class Generate {
+
+  }
+}
+
 
 @enduml
